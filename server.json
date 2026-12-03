@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.unlimitedemailverifier/unlimitedemailverifier",
+  "title": "Unlimited Email Verifier",
+  "description": "Check email addresses from your AI on a fixed monthly plan. Every plan is unlimited.",
+  "version": "1.0.0",
+  "websiteUrl": "https://unlimitedemailverifier.com/integrations",
+  "icons": [
+    { "src": "https://unlimitedemailverifier.com/site/brand/uev-mark.svg", "mimeType": "image/svg+xml", "sizes": ["any"] },
+    { "src": "https://unlimitedemailverifier.com/site/brand/uev-icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.unlimitedemailverifier.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional. Leave empty to sign in with OAuth. Or paste an API key from app.unlimitedemailverifier.com, API keys.",
+          "isRequired": false,
+          "isSecret": true,
+          "value": "Bearer {api_key}",
+          "variables": {
+            "api_key": { "description": "Your Unlimited Email Verifier API key (starts with uev_).", "isRequired": false, "isSecret": true, "placeholder": "uev_..." }
+          }
+        }
+      ]
+    }
+  ]
+}
